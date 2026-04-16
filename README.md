@@ -1,79 +1,72 @@
-# Shakedown site
+# shakedown.dev
 
-Source for the public site at **https://shakedown.dev** (canonical domain).
+Public documentation site for **Shakedown**, built with [Thulite](https://thulite.io/) and the [Doks](https://github.com/thuliteio/doks) theme.
 
-## URLs
+## Prerequisites
 
-| Path | Purpose |
-|------|---------|
-| `/` | Home — positioning and CTAs |
-| `/quick-start/` | Fast path (draft until `draft: false`) |
-| `/guide/` | Guide shell; mdBook output will replace/augment later |
-| `/examples/` | Companion repo narrative |
-| `/api/` | Curated API entry + links to docs.rs |
-| `/help/` | Help hub |
-| `/help/troubleshooting/`, `/help/faq/`, `/help/glossary/` | Stubs |
-| `/blog/` | Posts (draft welcome post included) |
-
-## Related repos
-
-- **Crate:** `shakedown` — `Cargo.toml` sets `homepage = "https://shakedown.dev"`; API reference remains on [docs.rs](https://docs.rs/shakedown).
-- **Guide content:** `shakedown-book` — built and deployed under this domain (typically `/guide/`).
-- **Runnable examples:** `shakedown-example` — linked from the guide; not hosted as the main site.
-
-## Stack
-
-- **Generator:** [Hugo](https://gohugo.io/) (this repo is a Hugo project; `hugo.toml`, `content/`, `layouts/`).
-- **Hosting:** [Cloudflare Pages](https://pages.cloudflare.com/) — static deploy of the `public/` build output.
+- **Node.js** — LTS (see [`.nvmrc`](.nvmrc); CI should match with `NODE_VERSION`).
+- **Hugo Extended** — same major line as Thulite expects; pin `HUGO_VERSION` in CI (e.g. Cloudflare Pages).
 
 ## Local development
 
 ```bash
-hugo server -D
+npm install
+npm run dev
 ```
 
-`-D` includes pages with `draft: true` in front matter (most section pages are drafts until copy is approved). Omit `-D` to preview **production-like** output (home only until drafts are cleared).
+Opens Hugo’s server (see terminal for the URL, usually `http://localhost:1313/`).
 
-Open the local URL Hugo prints (usually `http://localhost:1313/`).
-
-**Hugo ≥ 0.146 layouts:** Put `baseof.html`, `home.html`, `list.html`, and `single.html` in **`layouts/` root** — not `layouts/_default/` (that layout is deprecated and can break or behave oddly with the home page). See [New template system](https://gohugo.io/templates/new-templatesystem-overview/). If the home page looks empty, stop the server, run `hugo --gc`, then `hugo server` again so picks up template moves.
-
-**Styling:** `baseof.html` sets explicit `color` / `background` so text stays visible in light and dark mode (some browsers + `color-scheme` alone can yield unreadable contrast).
-
-Production-like build (excludes drafts):
+## Production build
 
 ```bash
-hugo --gc --minify
+npm run build
 ```
 
-Preview build **with** all draft pages:
+Runs `hugo --minify --gc` and writes to `public/`.
+
+Preview the static output:
 
 ```bash
-hugo --gc --minify -D
+npm run preview
 ```
 
-Output is written to `public/` (ignored by git).
+## Coming soon mode
 
-## Cloudflare Pages
+In [`config/_default/params.toml`](config/_default/params.toml):
 
-Configure the project in the Cloudflare dashboard (or `wrangler.toml` if you use Wrangler):
+- `coming_soon = true` — minimal homepage messaging; feature blocks that push docs.rs/GitHub are hidden in [`layouts/home.html`](layouts/home.html). Set **`doks.navBarButton = false`** (already off while coming soon).
+- When you launch the full experience: set `coming_soon = false` and **`doks.navBarButton = true`** so the primary CTA returns.
+
+## Content layout
+
+- **Docs** live under [`content/docs/`](content/docs/) (`/docs/...` URLs). Guides: [`content/docs/guides/`](content/docs/guides/), reference: [`content/docs/reference/`](content/docs/reference/), help: [`content/docs/help/`](content/docs/help/).
+- **Blog** under [`content/blog/`](content/blog/).
+
+Configuration is split under [`config/_default/`](config/_default/) (`hugo.toml`, `params.toml`, `menus/menus.en.toml`, `module.toml`, …).
+
+## Deploy (Cloudflare Pages)
+
+Per [Thulite — Cloudflare Pages](https://docs.thulite.io/guides/deploy/cloudflare/):
 
 | Setting | Value |
 |--------|--------|
-| **Build command** | `hugo --gc --minify` (production). For preview branches that should show draft pages, use `hugo --gc --minify -D`. |
-| **Build output directory** | `public` |
-| **Root directory** | `/` (repository root) |
+| Build command | `npm run build` |
+| Build output directory | `public` |
+| Root directory | `/` (repository root) |
 
-**Pin the Hugo version** so CI matches your machine. In Pages → Settings → Environment variables, set:
+Set **environment variables** so versions match local builds:
 
-| Variable | Example |
+| Variable | Purpose |
 |----------|---------|
-| `HUGO_VERSION` | `0.154.5` (use the same minor line as local; see [Hugo on Cloudflare Pages](https://developers.cloudflare.com/pages/framework-guides/deploy-a-hugo-site/)) |
+| `NODE_VERSION` | Align with `.nvmrc` (e.g. `22`) |
+| `HUGO_VERSION` | Pin Hugo Extended (e.g. `0.154.5`) |
 
-This project uses standard Hugo templates only (no SCSS pipeline that requires **Hugo Extended**). If you later add SCSS/asset pipelines that need Extended, use a build image or install `hugo-extended` in a custom build command and document it here.
+## Related repositories
 
-**Custom domain:** In Pages → Custom domains, add `shakedown.dev` (and `www` if you want). DNS for the zone should point at Cloudflare as [documented](https://developers.cloudflare.com/pages/configuration/custom-domains/); Pages will issue TLS.
+- **Crate:** [github.com/sebastianconcept/shakedown](https://github.com/sebastianconcept/shakedown) — `homepage` points at https://shakedown.dev
+- **Book manuscript:** [github.com/sebastianconcept/shakedown-book](https://github.com/sebastianconcept/shakedown-book)
+- **Examples:** [github.com/sebastianconcept/shakedown-example](https://github.com/sebastianconcept/shakedown-example)
 
-## Deployment
+## License
 
-Connect the Git repository to Cloudflare Pages, target your production branch, and use the table above. *(Fill in branch name and optional preview-branch policy when you create the Pages project.)*
+See [LICENSE](LICENSE) (MIT from Thulite scaffold; adjust attribution if you fork terms).

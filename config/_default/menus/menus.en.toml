@@ -1,0 +1,24 @@
+[[sidebar_docs]]
+  name = "Guides"
+  pageRef = "/docs/guides"
+  weight = 10
+
+[[sidebar_docs]]
+  name = "Reference"
+  pageRef = "/docs/reference"
+  weight = 20
+
+[[sidebar_docs]]
+  name = "Help"
+  pageRef = "/docs/help"
+  weight = 30
+
+[[main]]
+  name = "Docs"
+  url = "/docs/guides/quick-start/"
+  weight = 10
+
+[[main]]
+  name = "Blog"
+  url = "/blog/"
+  weight = 30
