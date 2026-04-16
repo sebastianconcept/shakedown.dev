@@ -63,6 +63,7 @@ Set **environment variables** so versions match local builds:
 
 ## Related repositories
 
+- **This site:** [github.com/sebastianconcept/shakedown.dev](https://github.com/sebastianconcept/shakedown.dev) — source for shakedown.dev (clone with `git clone git@github.com:sebastianconcept/shakedown.dev.git`).
 - **Crate:** [github.com/sebastianconcept/shakedown](https://github.com/sebastianconcept/shakedown) — `homepage` points at https://shakedown.dev
 - **Book manuscript:** [github.com/sebastianconcept/shakedown-book](https://github.com/sebastianconcept/shakedown-book)
 - **Examples:** [github.com/sebastianconcept/shakedown-example](https://github.com/sebastianconcept/shakedown-example)
