@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else if .Title }}{{ .Title }} · {{ site.Title }}{{ else }}{{ site.Title }}{{ end }}</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: system-ui, sans-serif;
+      line-height: 1.5;
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+      color: #111;
+      background: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      body { color: #e8e8e8; background: #121212; }
+    }
+    a { color: inherit; text-decoration-skip-ink: auto; }
+    header { margin-bottom: 1rem; }
+    header .bar { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.75rem 1.25rem; }
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+    nav a { text-decoration: underline; text-underline-offset: 2px; }
+    .draft-banner {
+      margin: 0 0 1rem;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid #888;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      background: rgba(128, 128, 128, 0.12);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <p style="margin:0"><a href="{{ "/" | relURL }}">{{ site.Title }}</a></p>
+      <nav aria-label="Primary">
+        <ul>
+          {{- range site.Menus.main }}
+          <li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>
+          {{- end }}
+        </ul>
+      </nav>
+    </div>
+  </header>
+  {{- if .Draft }}
+  <p class="draft-banner" role="status">Draft — not final.</p>
+  {{- end }}
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+</body>
+</html>
